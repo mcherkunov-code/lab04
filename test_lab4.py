@@ -17,6 +17,12 @@ def test_gcd():
     assert gcd_recursive(0, 15) == 15
     assert gcd_iterative(-12, 8) == 4
     assert gcd_recursive(7, 3) == 1
+    try:
+        gcd_recursive("10", 5)
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("Ожидалась ошибка типа")
 
 
 def test_sorts():
@@ -77,9 +83,30 @@ def test_generators():
     assert len(set(duplicates_list(20))) <= 6
 
 
+def test_key():
+    numbers = [-10, 3, -2, 7]
+
+    for sort in [insertion_sort, merge_sort]:
+        assert sort(numbers, key=abs) == [-2, 3, 7, -10]
+
+
+def test_stability():
+    numbers = [2.0, 1, 2, 1.0]
+
+    for sort in [insertion_sort, merge_sort]:
+        result = sort(numbers)
+
+        assert result[0] is numbers[1]
+        assert result[1] is numbers[3]
+        assert result[2] is numbers[0]
+        assert result[3] is numbers[2]
+
+
 test_gcd()
 test_sorts()
 test_stack()
 test_generators()
+test_key()
+test_stability()
 
 print("Все тесты пройдены")
