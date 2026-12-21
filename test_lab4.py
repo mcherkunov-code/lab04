@@ -1,6 +1,13 @@
 from algolab.gcd import gcd_iterative, gcd_recursive
 from algolab.sorts import insertion_sort, merge_sort
 from algolab.stack import Stack
+from algolab.generators import (
+    random_list,
+    sorted_list,
+    reverse_list,
+    almost_sorted_list,
+    duplicates_list
+)
 
 
 def test_gcd():
@@ -59,8 +66,20 @@ def test_stack():
         raise AssertionError("Ожидалась ошибка пустого стека")
 
 
+def test_generators():
+    assert len(random_list(10)) == 10
+    assert random_list(10, 42) == random_list(10, 42)
+    assert sorted_list(5) == [0, 1, 2, 3, 4]
+    assert reverse_list(5) == [4, 3, 2, 1, 0]
+    assert len(almost_sorted_list(10)) == 10
+    assert almost_sorted_list(0) == []
+    assert len(duplicates_list(20)) == 20
+    assert len(set(duplicates_list(20))) <= 6
+
+
 test_gcd()
 test_sorts()
 test_stack()
+test_generators()
 
 print("Все тесты пройдены")
