@@ -62,5 +62,41 @@ def benchmark():
                           sort.__name__, average)
 
 
+def create_report():
+    times = {}
+
+    with open("results.csv", newline="") as file:
+        rows = csv.reader(file)
+        next(rows)
+
+        for size, generator, sort, seconds in rows:
+            pair = (size, generator)
+
+            if pair not in times:
+                times[pair] = {}
+
+            times[pair][sort] = float(seconds)
+
+    with open("report.md", "w", encoding="utf-8") as file:
+        file.write("# Сравнение сортировок\n\n")
+
+        file.write("| Размер | Набор | Вставки, с | Слияние, с | Быстрее |\n")
+        file.write("|---:|---|---:|---:|---|\n")
+
+        for (size, generator), values in times.items():
+            a = values["insertion_sort"]
+            b = values["merge_sort"]
+
+            winner = "Одинаково"
+
+            if a < b:
+                winner = "Вставки"
+            elif b < a:
+                winner = "Слияние"
+
+            file.write(f"| {size} | {generator} | {a} | {b} | {winner} |\n")
+
+
 if __name__ == "__main__":
     benchmark()
+    create_report()
