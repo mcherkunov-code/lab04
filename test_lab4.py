@@ -1,5 +1,6 @@
 from algolab.gcd import gcd_iterative, gcd_recursive
 from algolab.sorts import insertion_sort, merge_sort
+from algolab.stack import Stack
 
 
 def test_gcd():
@@ -25,7 +26,41 @@ def test_sorts():
         assert numbers == [3, 1, 2]
 
 
+def test_stack():
+    stack = Stack()
+
+    assert len(stack) == 0
+    assert not stack
+
+    stack.push(10)
+    stack.push(20)
+
+    assert len(stack) == 2
+    assert bool(stack)
+    assert stack.peek() == 20
+    assert len(stack) == 2
+
+    assert stack.pop() == 20
+    assert stack.pop() == 10
+    assert len(stack) == 0
+
+    try:
+        stack.pop()
+    except IndexError:
+        pass
+    else:
+        raise AssertionError("Ожидалась ошибка пустого стека")
+
+    try:
+        stack.peek()
+    except IndexError:
+        pass
+    else:
+        raise AssertionError("Ожидалась ошибка пустого стека")
+
+
 test_gcd()
 test_sorts()
+test_stack()
 
 print("Все тесты пройдены")
