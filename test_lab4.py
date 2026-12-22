@@ -1,13 +1,13 @@
 from algolab.gcd import gcd_iterative, gcd_recursive
+from algolab.generators import (
+    almost_sorted_list,
+    duplicates_list,
+    random_list,
+    reverse_list,
+    sorted_list,
+)
 from algolab.sorts import insertion_sort, merge_sort
 from algolab.stack import Stack
-from algolab.generators import (
-    random_list,
-    sorted_list,
-    reverse_list,
-    almost_sorted_list,
-    duplicates_list
-)
 
 
 def test_gcd():

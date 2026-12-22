@@ -1,14 +1,14 @@
-import time
 import csv
+import time
 
-from algolab.sorts import insertion_sort, merge_sort
 from algolab.generators import (
-    random_list,
-    sorted_list,
-    reverse_list,
     almost_sorted_list,
-    duplicates_list
+    duplicates_list,
+    random_list,
+    reverse_list,
+    sorted_list,
 )
+from algolab.sorts import insertion_sort, merge_sort
 
 
 def measure_time(sort, numbers):
@@ -34,7 +34,7 @@ def benchmark():
         sorted_list,
         reverse_list,
         almost_sorted_list,
-        duplicates_list
+        duplicates_list,
     ]
 
     sorts = [insertion_sort, merge_sort]
@@ -51,15 +51,9 @@ def benchmark():
                     average = measure_time(sort, numbers)
                     average = round(average, 8)
 
-                    writer.writerow([
-                        size,
-                        generator.__name__,
-                        sort.__name__,
-                        average
-                    ])
+                    writer.writerow([size, generator.__name__, sort.__name__, average])
 
-                    print(size, generator.__name__,
-                          sort.__name__, average)
+                    print(size, generator.__name__, sort.__name__, average)
 
 
 def create_report():
